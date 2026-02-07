@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Rose Day🌹myy Booo from your Husband </title>
+
+    <!-- Mobile friendly -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+    <!-- FIRST PAGE -->
+    <div class="page" id="firstPage">
+        <h1>Happy Rose Day🌹myy Boo from your Donal</h1>
+        <img src="bouquet.png" class="bouquet">
+        <button onclick="nextPage()">Click Here 💕</button>
+    </div>
+
+    <!-- SECOND PAGE -->
+    <div class="page" id="secondPage">
+        <h1>For You myy babyy gurl</h1>
+
+        <div class="slideshow">
+            <img src="her1.jpeg" class="active">
+            <img src="her2.jpeg">
+            <img src="her3.jpeg">
+            <img src="her4.jpeg">
+            <img src="her5.jpeg">
+        </div>
+
+        <img src="cat.gif" class="cat">
+        <button class="love-btn" onclick="showLove()">Click Here 💌</button>
+
+<div class="popup" id="lovePopup">
+    <div class="popup-content">
+        <span class="close" onclick="closeLove()">×</span>
+        <h2>I Love You soo muchhh my sweet wifey❤️</h2>
+    </div>
+</div>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        function nextPage() {
+            document.getElementById("firstPage").style.display = "none";
+            document.getElementById("secondPage").style.display = "flex";
+            
+            document.getElementById("bgMusic").volume = 0.5;
+            document.getElementById("bgMusic").play();
+
+        }
+
+        // Falling petals
+        function createPetal() {
+            const petal = document.createElement("div");
+            petal.classList.add("petal");
+            petal.style.left = Math.random() * 100 + "vw";
+            petal.style.animationDuration = 4 + Math.random() * 4 + "s";
+            document.body.appendChild(petal);
+
+            setTimeout(() => petal.remove(), 8000);
+        }
+
+        setInterval(createPetal, 300);
+
+        // Slideshow
+        let slideIndex = 0;
+        const slides = document.querySelectorAll(".slideshow img");
+
+        setInterval(() => {
+            slides[slideIndex].classList.remove("active");
+            slideIndex = (slideIndex + 1) % slides.length;
+            slides[slideIndex].classList.add("active");
+        }, 2500);
+        function showLove() {
+    document.getElementById("lovePopup").style.display = "flex";
+}
+
+function closeLove() {
+    document.getElementById("lovePopup").style.display = "none";
+}
+
+    </script>
+
+</body>
+</html>
